@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スカイライン・テクノロジーズ</title>
+<meta name="claude:search" content="架空のソフトウェア開発会社スカイライン・テクノロジーズのコーポレートサイト。夜明けの街並みを描いたイラストのヒーロー、サービス紹介、開発実績、開発の流れ、会社概要、採用情報、お問い合わせフォームを1ページにまとめたもの。ナビゲーションの下に開閉できるお知らせ欄がある。企業サイトやランディングページのサンプル。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a confident, friendly corporate site for a software studio
+   IDEA   the company's own name: a city skyline at dawn, lit windows at night; the site is the view over the city it builds for
+   PICTURE full-bleed layered skyline scene under the hero title, sun rising, windows patterned; process drawn as a rooftop line with stations
+   COLOUR  sky blue #1d6fd1 dominant, pale sky #e8f3ff support, sunrise coral #ff5a3c accent, ink #0f1b2d on white; night: deep sky #0a1426
+   TYPE    Zen Kaku Gothic New 900 for titles, 400/500 for text
+   LAYOUT  sticky nav; hero scene full width with title in the sky's upper left; bands below alternate white and pale sky; phone stacks */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1426);--ink:light-dark(#0f1b2d,#e8eef7);--mute:light-dark(#4a5a70,#a8b6c9);
+--blue:light-dark(#1d6fd1,#5aa6ff);--pale:light-dark(#e8f3ff,#0f1e36);--coral:light-dark(#e8462a,#ff7a5c);
+--line:light-dark(#d3e2f3,#22385a);--card:light-dark(#ffffff,#112240);
+--sky1:light-dark(#1b63bf,#050d1d);--sky2:light-dark(#6fb4f2,#0f2346);--sky3:light-dark(#ffd8bf,#24406b);
+--sun:light-dark(#fff1d6,#e9f1ff);--b1:light-dark(#a9cdf0,#1a2f52);--b2:light-dark(#5f93cf,#12233f);--b3:light-dark(#1f3f6b,#08111f);
+--edge:light-dark(rgba(255,255,255,.35),rgba(140,180,255,.18));--shade:light-dark(rgba(0,20,60,.22),rgba(0,0,0,.35));
+--win:light-dark(rgba(255,255,255,.28),#cfe6ff);--hero-ink:#ffffff}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:var(--blue)}
+h1,h2,h3{font-weight:900;line-height:1.15;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.band{padding-block:clamp(48px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.pale{background:var(--pale)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 48px;align-items:end;margin-bottom:40px}
+.head p{color:var(--mute);max-width:36em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:700 16px/1 inherit;font-family:inherit;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.btn.main{background:var(--coral);color:#fff}
+.btn.ghost{border-color:currentColor;color:inherit;background:transparent}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px;padding-inline:max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--ink);text-decoration:none;white-space:nowrap;flex:none}
+.logo svg{width:34px;height:24px}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;padding:10px 12px;border-radius:8px;font-size:15px}
+.links a:hover{background:var(--pale)}
+.links a.cta{background:var(--blue);color:#fff}
+:root[data-theme=dark] .links a.cta{color:#06101f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .links a.cta{color:#06101f}}
+/* news */
+.news{background:var(--pale);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+.news summary{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;min-height:48px;padding-block:8px;cursor:pointer;list-style:none;font-size:15px}
+.news summary::-webkit-details-marker{display:none}
+.news summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.nl{font-weight:700;font-size:13px;color:#fff;background:var(--blue);border-radius:6px;padding:2px 10px;white-space:nowrap}
+:root[data-theme=dark] .nl{color:#06101f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .nl{color:#06101f}}
+.news time{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nt{font-weight:500;flex:1}
+.more{color:var(--blue);font-weight:700;font-size:14px;white-space:nowrap}
+.more::after{content:" ＋"}
+.news details[open] .more::after{content:" －"}
+.news details[open] .nt{display:none}
+.news ul{list-style:none;margin:0;padding:0 0 12px}
+.news li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 20px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+@media(max-width:600px){.news li{grid-template-columns:minmax(0,1fr)}.nt{flex-basis:100%;order:3}}
+/* hero */
+.hero{position:relative;color:var(--hero-ink);background:linear-gradient(180deg,var(--sky1),var(--sky2) 55%,var(--sky3));min-height:clamp(560px,86svh,780px);overflow:hidden;display:grid}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .txt{position:relative;align-self:start;padding-top:clamp(48px,8vw,104px)}
+.hero h1{font-size:clamp(38px,6.4vw,80px);line-height:1.05;max-width:9.5em;text-shadow:0 1px 0 rgba(0,20,60,.15)}
+.hero p{font-size:clamp(17px,1.6vw,20px);font-weight:500;max-width:30em;margin-top:20px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.cloud{animation:drift 60s linear infinite alternate}
+@keyframes drift{to{transform:translateX(120px)}}
+@media(prefers-reduced-motion:reduce){.cloud{animation:none}html{scroll-behavior:auto}}
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:24px}
+.facts div{border-left:2px solid var(--line);padding-left:16px}
+.facts b{display:block;font-size:clamp(30px,3.4vw,40px);font-weight:900;color:var(--blue);line-height:1.1;white-space:nowrap}
+.facts span{color:var(--mute);font-size:15px}
+.note{font-size:13px;color:var(--mute);margin-top:20px}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.svc article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 24px;display:flex;flex-direction:column;gap:12px}
+.svc svg{width:64px;height:64px}
+.svc p{color:var(--mute);font-size:15px}
+.svc ul{margin:auto 0 0;padding:12px 0 0;list-style:none;border-top:1px solid var(--line);font-size:14px;display:flex;flex-wrap:wrap;gap:6px}
+.svc li{background:var(--pale);border-radius:6px;padding:2px 8px}
+.ic-a{fill:var(--blue)}.ic-b{fill:var(--coral)}.ic-c{fill:var(--line)}
+/* works */
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.works article{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.works .pic{height:150px;display:block;width:100%}
+.works .body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tag{font-size:13px;font-weight:700;color:var(--blue)}
+.works p{color:var(--mute);font-size:15px}
+.res{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.res b{font-size:30px;font-weight:900;color:var(--coral);white-space:nowrap}
+.res span{font-size:14px;color:var(--mute)}
+/* process */
+.route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;position:relative}
+.route::before{content:"";position:absolute;left:10%;right:10%;top:27px;height:6px;border-radius:3px;background:var(--blue)}
+.route li{position:relative;text-align:center}
+.route .st{width:60px;height:60px;margin:0 auto 16px;border-radius:50%;background:var(--bg);border:6px solid var(--blue);display:grid;place-items:center;font-weight:900;font-size:18px;color:var(--blue)}
+.route li:last-child .st{border-color:var(--coral);color:var(--coral)}
+.route h3{font-size:18px;margin-bottom:6px}
+.route p{font-size:14px;color:var(--mute)}
+.route small{display:block;margin-top:8px;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
+.stack-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px;align-items:center}
+.stack-list strong{margin-right:8px}
+.stack-list span{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px;background:var(--card)}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:start}
+.about .msg p+p{margin-top:16px}
+.about .sign{margin-top:24px;font-weight:700}
+dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);border-top:1px solid var(--line)}
+dt,dd{padding:14px 0;border-bottom:1px solid var(--line);margin:0}
+dt{font-weight:700;padding-right:32px;white-space:nowrap}
+/* careers */
+.careers{background:var(--blue);color:#fff}
+:root[data-theme=dark] .careers{background:#123a6e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .careers{background:#123a6e}}
+.careers .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:center}
+.careers p{margin-top:16px;max-width:32em}
+.jobs{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.35)}
+.jobs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.35)}
+.jobs b{font-size:18px}
+.jobs span{font-size:14px;opacity:.9}
+.jobs em{font-style:normal;font-size:13px;font-weight:700;background:rgba(255,255,255,.18);border-radius:6px;padding:2px 10px;align-self:center;grid-row:span 2;white-space:nowrap}
+.careers .btn{margin-top:28px;background:#fff;color:#0f1b2d}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px}
+.contact .info p{color:var(--mute);margin-top:16px}
+.contact .info dl{margin-top:28px}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 20px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px}
+label .req{color:var(--coral);font-size:13px;margin-left:6px}
+.full{grid-column:1/-1}
+input,select,textarea{font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:10px;padding:11px 14px;min-height:48px;width:100%}
+textarea{min-height:140px;resize:vertical}
+.check{flex-direction:row;align-items:center;font-weight:500;gap:10px}
+.check input{width:22px;min-height:22px;height:22px;flex:none;accent-color:var(--blue)}
+.out{grid-column:1/-1;font-size:15px;border-radius:10px;padding:0}
+.out.ok{padding:14px 16px;background:var(--pale);border:1px solid var(--blue)}
+.out.err{padding:14px 16px;border:1px solid var(--coral);color:var(--coral)}
+/* footer */
+footer{background:var(--b3);color:#dbe6f5}
+:root[data-theme=dark] footer{background:#050b16}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+footer .logo{color:#fff}
+footer p,footer li{font-size:14px;line-height:1.9}
+footer ul{list-style:none;margin:0;padding:0}
+footer a{color:#dbe6f5;text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer h3{font-size:15px;margin-bottom:10px;color:#fff}
+.copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.18);padding-top:20px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+/* responsive */
+@media(max-width:1000px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.works{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.works article:last-child{grid-column:1/-1}}
+@media(max-width:760px){.head,.about,.careers .grid,.contact{grid-template-columns:minmax(0,1fr)}.head{gap:12px}
+.route{grid-template-columns:minmax(0,1fr);gap:0}.route::before{left:27px;right:auto;top:30px;bottom:30px;width:6px;height:auto}
+.route li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:0 18px;text-align:left;padding-bottom:24px}.route .st{grid-row:span 3;margin:0}
+footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}}
+@media(max-width:760px){.hero{min-height:0;padding-bottom:260px}.hero svg.scene{top:auto;height:300px}.hero .txt{padding-top:40px}}
+@media(max-width:600px){.svc,.works{grid-template-columns:minmax(0,1fr)}.works article:last-child{grid-column:auto}
+form{grid-template-columns:minmax(0,1fr)}.links a{padding:10px 8px;font-size:14px}.logo span{display:none}
+dl{grid-template-columns:minmax(0,1fr)}dt{border-bottom:0;padding-bottom:0}dd{padding-top:2px}}
+</style>
+</head>
+<body>
+
+<nav aria-label="メイン">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="スカイライン・テクノロジーズ トップへ">
+      <svg viewBox="0 0 34 24" aria-hidden="true"><rect x="0" y="12" width="7" height="12" rx="1" fill="var(--b2)"/><rect x="8" y="4" width="8" height="20" rx="1" fill="var(--blue)"/><rect x="17" y="9" width="7" height="15" rx="1" fill="var(--b2)"/><rect x="25" y="1" width="9" height="23" rx="1" fill="var(--coral)"/></svg>
+      <span>スカイライン・テクノロジーズ</span>
+    </a>
+    <div class="links">
+      <a href="#services">サービス</a>
+      <a href="#works">実績</a>
+      <a href="#process">開発の流れ</a>
+      <a href="#about">会社概要</a>
+      <a href="#careers">採用</a>
+      <a class="cta" href="#contact">お問い合わせ</a>
+    </div>
+  </div>
+</nav>
+
+<section class="news" aria-label="お知らせ">
+  <details class="wrap">
+    <summary>
+      <span class="nl">お知らせ</span>
+      <time datetime="2026-12-01">2026.12.01</time>
+      <span class="nt">年末年始休業のお知らせ（12月26日〜1月4日）</span>
+      <span class="more">一覧を見る</span>
+    </summary>
+    <ul>
+      <li><time datetime="2026-12-01">2026.12.01</time><span>年末年始休業のお知らせ。12月26日（土）から1月4日（月）まで休業し、1月5日（火）から通常どおり営業します。</span></li>
+      <li><time datetime="2026-11-18">2026.11.18</time><span>福岡開発センターを移転・拡張しました。新住所は会社概要をご覧ください。</span></li>
+      <li><time datetime="2026-10-30">2026.10.30</time><span>2028年入社の新卒採用エントリーを開始しました。</span></li>
+      <li><time datetime="2026-10-06">2026.10.06</time><span>物流会社向け配送管理アプリの開発事例を公開しました。</span></li>
+    </ul>
+  </details>
+</section>
+
+<header class="hero" id="top">
+  <svg class="scene" id="scene" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="txt band"><div class="wrap">
+    <h1>街の明日を、ソフトウェアで組み上げる。</h1>
+    <p>スカイライン・テクノロジーズは、業務システムからモバイルアプリ、クラウド基盤までを一貫して手がけるソフトウェア開発会社です。</p>
+    <div class="acts">
+      <a class="btn main" href="#contact">開発の相談をする</a>
+      <a class="btn ghost" href="#services">サービスを見る</a>
+    </div>
+  </div></div>
+</header>
+
+<section class="band" aria-label="数字で見る会社">
+  <div class="wrap">
+    <div class="facts">
+      <div><b>2011年</b><span>創業</span></div>
+      <div><b>128名</b><span>社員数（うちエンジニア 96名）</span></div>
+      <div><b>240件</b><span>累計の開発プロジェクト</span></div>
+      <div><b>東京・福岡</b><span>開発拠点</span></div>
+    </div>
+    <p class="note">このサイトは架空の企業のサンプルです。社名・数値・事例・所在地はすべて創作です。</p>
+  </div>
+</section>
+
+<section class="band pale" id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2>つくるものに合わせて、チームを組む</h2>
+      <p>要件の整理から設計、開発、運用まで、同じチームが責任を持って伴走します。4つの専門領域を組み合わせ、事業に必要なシステムを形にします。</p>
+    </div>
+    <div class="svc">
+      <article>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="ic-c" x="4" y="10" width="56" height="44" rx="6"/><rect class="ic-a" x="10" y="18" width="20" height="6" rx="2"/><rect class="ic-a" x="10" y="28" width="44" height="4" rx="2" opacity=".5"/><rect class="ic-a" x="10" y="36" width="36" height="4" rx="2" opacity=".5"/><rect class="ic-b" x="40" y="44" width="14" height="6" rx="3"/></svg>
+        <h3>業務システム開発</h3>
+        <p>販売・在庫・会計など、基幹業務のシステムを設計・開発。既存システムの刷新やデータ移行も担当します。</p>
+        <ul><li>Java</li><li>Go</li><li>PostgreSQL</li></ul>
+      </article>
+      <article>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="ic-a" x="18" y="4" width="28" height="56" rx="6"/><rect class="ic-c" x="22" y="10" width="20" height="40" rx="2"/><circle class="ic-b" cx="32" cy="30" r="7"/><rect class="ic-a" x="28" y="53" width="8" height="3" rx="1.5" opacity=".5"/></svg>
+        <h3>モバイルアプリ開発</h3>
+        <p>iOS・Android 向けアプリを企画段階から開発。使いやすさの検証とストア公開後の改善まで行います。</p>
+        <ul><li>Swift</li><li>Kotlin</li><li>Flutter</li></ul>
+      </article>
+      <article>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path class="ic-c" d="M16 46a12 12 0 0 1 2-24 16 16 0 0 1 30 2 11 11 0 0 1 0 22z"/><rect class="ic-a" x="20" y="34" width="8" height="18" rx="2"/><rect class="ic-a" x="30" y="28" width="8" height="24" rx="2"/><rect class="ic-b" x="40" y="38" width="8" height="14" rx="2"/></svg>
+        <h3>クラウド基盤構築</h3>
+        <p>クラウドへの移行、インフラのコード化、監視体制づくりまで。止まらない、費用の見える基盤を整えます。</p>
+        <ul><li>AWS</li><li>Google Cloud</li><li>Terraform</li></ul>
+      </article>
+      <article>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="ic-c" x="4" y="8" width="56" height="48" rx="6"/><polyline points="10,46 22,36 32,40 44,22 54,26" fill="none" stroke="var(--blue)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle class="ic-b" cx="44" cy="22" r="5"/></svg>
+        <h3>AI・データ活用</h3>
+        <p>社内に眠るデータを集めて整え、需要予測や文書の自動処理など、業務に効くAI機能を組み込みます。</p>
+        <ul><li>Python</li><li>BigQuery</li><li>LLM</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="works">
+  <div class="wrap">
+    <div class="head">
+      <h2>開発実績</h2>
+      <p>金融、物流、行政など、止められない現場のシステムを数多く手がけてきました。代表的な事例を紹介します。</p>
+    </div>
+    <div class="works" id="worklist"></div>
+  </div>
+</section>
+
+<section class="band pale" id="process">
+  <div class="wrap">
+    <div class="head">
+      <h2>開発の流れ</h2>
+      <p>2週間単位で動くものをお見せしながら進めます。途中で方針が変わっても、手戻りを小さく抑えられます。</p>
+    </div>
+    <ol class="route">
+      <li><div class="st">1</div><h3>ヒアリング</h3><p>課題と目標、予算感を伺い、進め方をご提案します。</p><small>約1〜2週間</small></li>
+      <li><div class="st">2</div><h3>要件定義・設計</h3><p>画面の試作を見ながら、必要な機能と優先順位を決めます。</p><small>約1〜2か月</small></li>
+      <li><div class="st">3</div><h3>開発</h3><p>2週間ごとに成果を共有し、確認しながら作り込みます。</p><small>約3〜6か月</small></li>
+      <li><div class="st">4</div><h3>テスト・リリース</h3><p>自動テストと受入テストを経て、段階的に公開します。</p><small>約1か月</small></li>
+      <li><div class="st">5</div><h3>運用・改善</h3><p>監視と保守を続け、利用状況をもとに改善を提案します。</p><small>継続</small></li>
+    </ol>
+    <div class="stack-list"><strong>主な技術</strong><span>TypeScript</span><span>React</span><span>Next.js</span><span>Go</span><span>Java</span><span>Python</span><span>Swift</span><span>Kotlin</span><span>AWS</span><span>Google Cloud</span><span>Kubernetes</span><span>Terraform</span></div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div class="msg">
+      <h2>会社概要</h2>
+      <p style="margin-top:24px">高い建物が並ぶ街並みも、一本一本の柱と梁の積み重ねでできています。ソフトウェアも同じです。目立たない部分まで丁寧に組み上げることが、長く使われるシステムをつくると私たちは考えています。</p>
+      <p>お客様の業務を深く理解し、10年先も安心して使えるものを。それが創業以来変わらない私たちの姿勢です。</p>
+      <p class="sign">代表取締役 高峰 遼</p>
+    </div>
+    <dl>
+      <dt>社名</dt><dd>スカイライン・テクノロジーズ株式会社</dd>
+      <dt>設立</dt><dd>2011年4月</dd>
+      <dt>代表者</dt><dd>代表取締役 高峰 遼</dd>
+      <dt>資本金</dt><dd>9,800万円</dd>
+      <dt>従業員数</dt><dd>128名（2026年10月時点）</dd>
+      <dt>本社</dt><dd>〒150-0000 東京都渋谷区空見台 2-8-1 スカイビル 12F</dd>
+      <dt>福岡開発センター</dt><dd>〒810-0000 福岡県福岡市中央区港町 4-3-5</dd>
+      <dt>事業内容</dt><dd>受託ソフトウェア開発、モバイルアプリ開発、クラウド基盤構築・運用、データ分析・AI導入支援</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="band careers" id="careers">
+  <div class="wrap grid">
+    <div>
+      <h2>次の景色を、一緒につくる仲間を募集しています</h2>
+      <p>フルリモートと出社を選べる働き方、年2回の技術研修、書籍・資格の費用補助を用意しています。経験より、丁寧にものをつくる姿勢を大切にしています。</p>
+      <a class="btn" href="#contact">採用について問い合わせる</a>
+    </div>
+    <ul class="jobs">
+      <li><b>バックエンドエンジニア</b><em>正社員</em><span>Go / Java ・ 東京 または リモート</span></li>
+      <li><b>モバイルアプリエンジニア</b><em>正社員</em><span>Swift / Kotlin ・ 福岡 または リモート</span></li>
+      <li><b>クラウドインフラエンジニア</b><em>正社員</em><span>AWS / Terraform ・ 東京</span></li>
+      <li><b>プロジェクトマネージャー</b><em>正社員</em><span>受託開発の進行管理 ・ 東京</span></li>
+      <li><b>新卒エンジニア（2028年入社）</b><em>新卒</em><span>全職種 ・ 東京 または 福岡</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band pale" id="contact">
+  <div class="wrap contact">
+    <div class="info">
+      <h2>お問い合わせ</h2>
+      <p>開発のご相談、お見積もり、採用に関するご質問など、お気軽にご連絡ください。2営業日以内に担当者からご返信します。</p>
+      <dl>
+        <dt>電話</dt><dd><a href="tel:0355550123">03-5555-0123</a>（平日 9:30〜18:00）</dd>
+        <dt>メール</dt><dd><a href="mailto:hello@skyline-tech.example">hello@skyline-tech.example</a></dd>
+      </dl>
+    </div>
+    <form id="form" novalidate>
+      <label for="f-name">お名前<span class="req">必須</span><input id="f-name" name="name" autocomplete="name" required></label>
+      <label for="f-company">会社名<input id="f-company" name="company" autocomplete="organization"></label>
+      <label for="f-mail">メールアドレス<span class="req">必須</span><input id="f-mail" name="email" type="email" autocomplete="email" required></label>
+      <label for="f-type">ご用件
+        <select id="f-type" name="type">
+          <option>開発のご相談・お見積もり</option>
+          <option>既存システムの保守・改修</option>
+          <option>採用について</option>
+          <option>その他</option>
+        </select>
+      </label>
+      <label class="full" for="f-msg">お問い合わせ内容<span class="req">必須</span><textarea id="f-msg" name="message" required placeholder="ご検討中のシステムの概要、時期、ご予算感などをご記入ください"></textarea></label>
+      <label class="check full" for="f-agree"><input id="f-agree" type="checkbox" required>個人情報の取り扱いに同意する</label>
+      <div class="full"><button class="btn main" type="submit">内容を確認して送信</button></div>
+      <div class="out" id="out" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top">
+        <svg viewBox="0 0 34 24" aria-hidden="true"><rect x="0" y="12" width="7" height="12" rx="1" fill="#5f93cf"/><rect x="8" y="4" width="8" height="20" rx="1" fill="#8fc2ff"/><rect x="17" y="9" width="7" height="15" rx="1" fill="#5f93cf"/><rect x="25" y="1" width="9" height="23" rx="1" fill="#ff7a5c"/></svg>
+        スカイライン・テクノロジーズ株式会社
+      </a>
+      <p style="margin-top:14px">〒150-0000 東京都渋谷区空見台 2-8-1 スカイビル 12F<br>電話 03-5555-0123</p>
+    </div>
+    <div>
+      <h3>事業</h3>
+      <ul><li><a href="#services">サービス</a></li><li><a href="#works">開発実績</a></li><li><a href="#process">開発の流れ</a></li></ul>
+    </div>
+    <div>
+      <h3>会社</h3>
+      <ul><li><a href="#about">会社概要</a></li><li><a href="#careers">採用情報</a></li><li><a href="#contact">お問い合わせ</a></li></ul>
+    </div>
+    <div class="copy"><span>© 2026 Skyline Technologies Inc.</span><span>架空の企業のサンプルサイトです</span></div>
+  </div>
+</footer>
+
+<script>
+{
+  const works = [
+    {tag:'金融',title:'地方銀行向け 融資審査システムの刷新',text:'20年使われた審査システムをクラウドへ移行。審査担当者の画面を一から設計し直しました。',num:'5日→2日',unit:'審査にかかる平均日数',hue:0},
+    {tag:'物流',title:'配送ドライバー向けアプリと配車管理',text:'ルート最適化と配達完了の記録をアプリ化。紙の伝票をなくし、事務所との連絡を一本化しました。',num:'1,800人',unit:'毎日アプリを使うドライバー',hue:1},
+    {tag:'行政',title:'市の公共施設予約サービス',text:'体育館や会議室の予約をオンライン化。高齢の方にも使いやすい画面を、利用者テストを重ねて作りました。',num:'72%',unit:'オンライン予約の割合',hue:2}
+  ];
+  const pics = [
+    '<rect width="400" height="150" fill="var(--blue)"/><g fill="#fff" opacity=".9"><rect x="40" y="40" width="140" height="80" rx="8"/><rect x="200" y="40" width="160" height="36" rx="8" opacity=".6"/><rect x="200" y="84" width="110" height="36" rx="8" opacity=".6"/></g><rect x="56" y="56" width="60" height="8" rx="4" fill="var(--blue)"/><rect x="56" y="76" width="100" height="6" rx="3" fill="var(--line)"/><rect x="56" y="92" width="80" height="6" rx="3" fill="var(--line)"/><circle cx="330" cy="102" r="14" fill="var(--coral)"/>',
+    '<rect width="400" height="150" fill="var(--pale)"/><path d="M20 120 C90 120 90 40 170 40 S260 110 330 70 380 40 390 40" fill="none" stroke="var(--blue)" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 18"/><circle cx="20" cy="120" r="10" fill="var(--blue)"/><circle cx="170" cy="40" r="10" fill="var(--blue)"/><circle cx="330" cy="70" r="10" fill="var(--blue)"/><path d="M390 22c-9 0-15 7-15 15 0 11 15 25 15 25s15-14 15-25c0-8-6-15-15-15z" fill="var(--coral)"/>',
+    '<rect width="400" height="150" fill="var(--coral)"/>' + Array.from({length:21},(_,i)=>{const c=i%7,r=Math.floor(i/7),on=[3,8,9,15,17].includes(i);return `<rect x="${60+c*42}" y="${24+r*38}" width="34" height="30" rx="6" fill="#fff" opacity="${on?1:.35}"/>`}).join('') + '<circle cx="207" cy="77" r="8" fill="var(--coral)"/>'
+  ];
+  document.getElementById('worklist').innerHTML = works.map((w,i)=>`
+    <article>
+      <svg class="pic" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${pics[i]}</svg>
+      <div class="body">
+        <span class="tag">${w.tag}</span>
+        <h3>${w.title}</h3>
+        <p>${w.text}</p>
+        <div class="res"><b>${w.num}</b><span>${w.unit}</span></div>
+      </div>
+    </article>`).join('');
+
+  // skyline scene
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const W = 1600, G = 690;
+  const layer = (cls, minW, maxW, minH, maxH, wins) => {
+    let x = -30, out = '';
+    while (x < W + 30) {
+      const w = minW + rnd() * (maxW - minW), h = (minH + rnd() * (maxH - minH)) * (.5 + .5 * Math.min(1, Math.max(0, x) / (W * .75))), y = G - h;
+      out += `<rect class="${cls}" x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}"/>`;
+      if (wins) {
+        out += `<rect x="${(x + w * .68).toFixed(0)}" y="${y.toFixed(0)}" width="${(w * .32).toFixed(0)}" height="${h.toFixed(0)}" fill="var(--shade)"/>`;
+        out += `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="3" height="${h.toFixed(0)}" fill="var(--edge)"/>`;
+        out += `<rect x="${(x + 10).toFixed(0)}" y="${(y + 16).toFixed(0)}" width="${(w - 20).toFixed(0)}" height="${(h - 30).toFixed(0)}" fill="url(#win${rnd() > .5 ? 'a' : 'b'})"/>`;
+        if (h > maxH * .82) out += `<rect class="${cls}" x="${(x + w / 2 - 2).toFixed(0)}" y="${(y - 40).toFixed(0)}" width="4" height="40"/><circle cx="${(x + w / 2).toFixed(0)}" cy="${(y - 42).toFixed(0)}" r="4" fill="var(--coral)"/>`;
+      }
+      x += w + (wins ? 4 + rnd() * 10 : -2);
+    }
+    return out;
+  };
+  const cloud = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity=".55"><ellipse cx="0" cy="0" rx="60" ry="18"/><ellipse cx="-22" cy="-10" rx="26" ry="20"/><ellipse cx="18" cy="-16" rx="32" ry="24"/></g>`;
+  document.getElementById('scene').innerHTML = `
+    <defs>
+      <pattern id="wina" width="18" height="22" patternUnits="userSpaceOnUse"><rect width="9" height="11" fill="var(--win)"/></pattern>
+      <pattern id="winb" width="14" height="18" patternUnits="userSpaceOnUse"><rect width="8" height="5" fill="var(--win)"/></pattern>
+      <radialGradient id="glow"><stop offset="0" stop-color="var(--sun)" stop-opacity=".7"/><stop offset="1" stop-color="var(--sun)" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle cx="1220" cy="380" r="260" fill="url(#glow)"/>
+    <circle cx="1220" cy="380" r="88" fill="var(--sun)"/>
+    <g class="cloud">${cloud(1000, 180, 1.2)}${cloud(1420, 260, .8)}${cloud(760, 300, .7)}</g>
+    <g>${layer('far', 50, 110, 130, 280, false)}</g>
+    <g>${layer('mid', 60, 120, 110, 330, false)}</g>
+    <g>${layer('near', 70, 150, 70, 360, true)}</g>
+    <rect x="0" y="${G}" width="${W}" height="20" fill="var(--b3)"/>`;
+  const st = document.createElement('style');
+  st.textContent = '.far{fill:var(--b1)}.mid{fill:var(--b2)}.near{fill:var(--b3)}';
+  document.head.appendChild(st);
+
+  // contact form (demo: nothing is sent)
+  const form = document.getElementById('form'), out = document.getElementById('out');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const missing = [...form.querySelectorAll('[required]')].filter(el => el.type === 'checkbox' ? !el.checked : !el.value.trim() || (el.type === 'email' && !el.validity.valid));
+    out.textContent = '';
+    if (missing.length) {
+      out.className = 'out err';
+      out.textContent = '未入力または形式が正しくない項目があります。必須項目をご確認ください。';
+      missing[0].focus();
+      return;
+    }
+    out.className = 'out ok';
+    out.textContent = `${document.getElementById('f-name').value.trim()} 様、入力内容を確認しました。このサイトはデモのため、実際には送信されていません。`;
+    form.reset();
+  });
+}
+</script>
+</body>
+</html>
